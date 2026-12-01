@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>さるキャン 修学旅行 '26 Autumn｜参加者ポータル</title>
+<meta name="description" content="2026年12月5日〜6日 泊まれる学校さる小での修学旅行 参加者向けポータル">
+<meta name="theme-color" content="#1f4d36">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board:#1f4d36; --board-dark:#163a28; --chalk:#f4f1e8; --chalk-dim:#cfd8d0;
+    --pink:#f08bb0; --yellow:#ffe27a; --blue:#8cc8f0; --orange:#f5b27a;
+    --bg:#f6f4ee; --card:#fff; --ink:#22302a; --muted:#66736b; --line:#e3e0d6;
+    --red:#c8473b; --radius:14px;
+  }
+  *{box-sizing:border-box}
+  button,input,select,textarea{font-family:inherit}
+  html{scroll-behavior:smooth; scroll-padding-top:64px}
+  body{margin:0; font-family:"Noto Sans JP",sans-serif;
+       color:var(--ink); background:var(--bg); line-height:1.7; -webkit-text-size-adjust:100%}
+  a{color:#1e6aa8}
+  img{max-width:100%; display:block}
+
+  /* ---------- header / hero ---------- */
+  .hero{background:var(--board); color:var(--chalk); padding:40px 20px 28px; text-align:center;
+        border-bottom:6px solid #8a6a43; position:relative; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:0; opacity:.07; pointer-events:none;
+        background-image:radial-gradient(#fff 1px, transparent 1px); background-size:4px 4px}
+  .hero .eyebrow{letter-spacing:.2em; font-size:.8rem; color:var(--chalk-dim)}
+  .hero h1{margin:.2em 0 .1em; font-size:clamp(1.6rem,6vw,2.6rem); color:var(--pink); line-height:1.25}
+  .hero h1 .y{color:var(--blue)} .hero h1 .n{color:var(--yellow)}
+  .hero .date{font-size:1.1rem; color:var(--yellow); font-weight:700}
+  .hero .place{color:var(--chalk-dim); font-size:.95rem}
+  .countdown{display:inline-flex; gap:10px; margin-top:18px; padding:10px 18px; border:2px dashed rgba(244,241,232,.5);
+        border-radius:12px; align-items:baseline}
+  .countdown b{font-size:1.8rem; color:var(--orange); font-variant-numeric:tabular-nums}
+
+  /* ---------- sticky nav ---------- */
+  nav{position:sticky; top:0; z-index:10; background:var(--board-dark); box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  nav ul{display:flex; gap:4px; margin:0 auto; padding:8px 10px; list-style:none; overflow-x:auto; max-width:1000px;
+         scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{display:block; white-space:nowrap; color:var(--chalk); text-decoration:none; padding:6px 12px; border-radius:999px; font-size:.9rem}
+  nav a.active, nav a:hover{background:rgba(255,255,255,.15)}
+
+  main{max-width:1000px; margin:0 auto; padding:16px 16px 60px}
+  section{margin-top:36px}
+  h2{font-size:1.35rem; margin:0 0 14px; padding-bottom:6px; border-bottom:3px solid var(--board); display:flex; gap:.4em; align-items:center}
+  h3{font-size:1.05rem; margin:22px 0 10px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .grid{display:grid; gap:14px}
+  @media(min-width:720px){ .grid.cols-2{grid-template-columns:1fr 1fr} .grid.cols-3{grid-template-columns:repeat(3,1fr)} }
+  .muted{color:var(--muted); font-size:.9rem}
+  .pill{display:inline-block; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:700; background:#e7f0ea; color:var(--board)}
+  .pill.warn{background:#fbe8e5; color:var(--red)}
+
+  /* ---------- quick facts ---------- */
+  .facts .card{display:flex; gap:12px; align-items:flex-start}
+  .facts .ico{font-size:1.6rem; line-height:1}
+  .facts .k{font-size:.8rem; color:var(--muted)}
+  .facts .v{font-weight:700}
+
+  /* ---------- schedule ---------- */
+  .tabs{display:flex; gap:8px; margin-bottom:14px}
+  .tabs button{flex:1; font:inherit; font-weight:700; padding:10px; border-radius:10px; border:2px solid var(--board);
+               background:#fff; color:var(--board); cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--board); color:#fff}
+  .timeline{list-style:none; margin:0; padding:0; position:relative}
+  .timeline::before{content:""; position:absolute; left:76px; top:6px; bottom:6px; width:2px; background:var(--line)}
+  .timeline li{display:grid; grid-template-columns:64px 1fr; gap:24px; padding:10px 0; position:relative}
+  .timeline li::before{content:""; position:absolute; left:71px; top:18px; width:12px; height:12px; border-radius:50%;
+               background:#fff; border:3px solid var(--board)}
+  .timeline li.key::before{background:var(--red); border-color:var(--red)}
+  .timeline li.now::before{background:var(--orange); border-color:var(--orange); box-shadow:0 0 0 6px rgba(245,178,122,.35)}
+  .timeline .t{font-weight:700; font-variant-numeric:tabular-nums; text-align:right; padding-top:4px; font-size:.95rem}
+  .timeline li.key .t{color:var(--red)}
+  .timeline .body{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .timeline li.now .body{border-color:var(--orange); box-shadow:0 0 0 2px rgba(245,178,122,.5)}
+  .timeline .body h4{margin:0; font-size:1rem}
+  .timeline .body p{margin:4px 0 0}
+  .timeline .who{font-size:.75rem; font-weight:700; color:#fff; background:#3f7fb5; border-radius:6px; padding:1px 7px; margin-right:6px; vertical-align:2px}
+  .timeline .who.direct{background:#7a5bb5}
+  .thumbs{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .thumbs img{width:120px; height:90px; object-fit:cover; border-radius:8px; cursor:zoom-in}
+  .day[hidden]{display:none}
+
+  /* ---------- teams ---------- */
+  .team h4{margin:0 0 8px}
+  .members{display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0; list-style:none}
+  .members li{background:#f1efe8; border-radius:8px; padding:3px 10px; font-size:.92rem}
+
+  /* ---------- map ---------- */
+  .map iframe{width:100%; height:260px; border:0; border-radius:10px; margin-top:10px}
+
+  /* ---------- menu ---------- */
+  .menu dl{display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:0}
+  .menu dt{font-weight:700; color:var(--board)}
+  .menu dd{margin:0}
+
+  /* ---------- rules ---------- */
+  .must{border-left:5px solid var(--red)}
+  .must ul{margin:0; padding-left:1.2em}
+  .must li{margin:4px 0}
+  .fee{color:var(--red); font-weight:700; white-space:nowrap}
+  details{background:#fff; border:1px solid var(--line); border-radius:12px; margin-top:10px}
+  summary{cursor:pointer; padding:12px 16px; font-weight:700; list-style:none; display:flex; justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋"; color:var(--muted)}
+  details[open] summary::after{content:"－"}
+  details .inner{padding:0 16px 14px}
+  details ul{margin:0; padding-left:1.2em}
+  details li{margin:5px 0}
+  .garbage{display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:10px}
+  .garbage div{border-radius:10px; padding:10px 12px; font-size:.9rem}
+  .bag-y{background:#fff6cc; border:1px solid #ecd76a}
+  .bag-g{background:#e4f3e8; border:1px solid #9ccfaa}
+
+  /* ---------- roster ---------- */
+  .table-wrap{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; font-size:.93rem; background:#fff}
+  th,td{padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap}
+  th{background:#f1efe8; font-size:.82rem; color:var(--muted)}
+  td.num{text-align:right; font-variant-numeric:tabular-nums}
+  .stats{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 14px}
+  .stat b{font-size:1.3rem; color:var(--board)}
+  .search{width:100%; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; margin-bottom:10px}
+
+  /* ---------- links ---------- */
+  .links a.card{display:flex; gap:12px; align-items:center; text-decoration:none; color:inherit}
+  .links a.card:hover{border-color:var(--board)}
+  .links .ico{font-size:1.6rem}
+  .links .ttl{font-weight:700}
+
+  .shiori img{border-radius:12px; margin:0 auto; max-width:460px; width:100%; cursor:zoom-in; box-shadow:0 4px 14px rgba(0,0,0,.15)}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; cursor:zoom-out}
+  .lb.open{display:flex}
+  .lb img{max-height:90vh; max-width:95vw; border-radius:8px}
+
+  footer{text-align:center; color:var(--muted); font-size:.85rem; padding:30px 16px 40px}
+  .totop{position:fixed; right:16px; bottom:16px; width:44px; height:44px; border-radius:50%; background:var(--board); color:#fff;
+         display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1.2rem; box-shadow:0 2px 8px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="eyebrow">SARU-CAMP SCHOOL TRIP</div>
+  <h1>🏫 さるキャン 修学旅行 ‘<span class="y">2</span><span class="n">6</span> Autumn ⚡</h1>
+  <div class="date">2026年12月5日（土）〜 12月6日（日）</div>
+  <div class="place">泊まれる学校 さる小（群馬県利根郡みなかみ町）</div>
+  <div class="countdown" id="countdown" aria-live="polite"></div>
+</header>
+
+<nav aria-label="セクション">
+  <ul>
+    <li><a href="#overview">概要</a></li>
+    <li><a href="#schedule">スケジュール</a></li>
+    <li><a href="#shopping">買い出し班</a></li>
+    <li><a href="#access">場所・地図</a></li>
+    <li><a href="#menu">献立</a></li>
+    <li><a href="#rules">ルール</a></li>
+    <li><a href="#roster">名簿</a></li>
+    <li><a href="#cost">費用</a></li>
+    <li><a href="#links">リンク</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ================= 概要 ================= -->
+  <section id="overview">
+    <h2>📌 概要</h2>
+    <div class="grid cols-3 facts">
+      <div class="card"><span class="ico">🕐</span><div><div class="k">日程</div><div class="v">12/5（土）〜 12/6（日）</div><div class="muted">チェックイン 5日 13:00〜／チェックアウト 6日 〜10:00</div></div></div>
+      <div class="card"><span class="ico">⚡</span><div><div class="k">集合（買い出し班）</div><div class="v">9:30 高崎SC</div><div class="muted">現地直行は 13:00 さる小に集合</div></div></div>
+      <div class="card"><span class="ico">💴</span><div><div class="k">料金</div><div class="v">10,000円前後</div><div class="muted">食料など買い出し分は割り勘で別途精算</div></div></div>
+    </div>
+
+    <h3>🎉 主なイベント</h3>
+    <div class="grid cols-3">
+      <div class="card">🍖 <b>BBQ</b>・🏓 <b>卓球</b>・🚁 <b>ドローン撮影</b><div class="muted">5日 14:30〜17:00 の自由時間</div></div>
+      <div class="card">🔥 <b>キャンプファイヤー</b><div class="muted">5日 20:00〜（屋外で音を出す行為は21時まで）</div></div>
+      <div class="card">🤖 <b>AI Bootcamp</b>・🃏 カードゲーム・🍜 ラーメン<div class="muted">5日 21:00〜 の自由時間</div></div>
+    </div>
+
+    <h3>📄 しおり</h3>
+    <div class="shiori"><img src="img/shiori.png" alt="さる小修学旅行 '26 Autumn 案内（開催日時・場所・スケジュール・イベント・料金・定員）" data-zoom loading="lazy"></div>
+  </section>
+
+  <!-- ================= スケジュール ================= -->
+  <section id="schedule">
+    <h2>📝 スケジュール</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-day="d1">12/5（土）1日目</button>
+      <button role="tab" aria-selected="false" data-day="d2">12/6（日）2日目</button>
+    </div>
+
+    <div class="day" id="d1">
+      <ol class="timeline">
+        <li class="key" data-start="2026-12-05T09:30" data-end="2026-12-05T10:00">
+          <div class="t">9:30</div>
+          <div class="body"><h4><span class="who">買い出し班</span>高崎SCに集合</h4></div>
+        </li>
+        <li data-start="2026-12-05T10:00" data-end="2026-12-05T13:00">
+          <div class="t">10:00</div>
+          <div class="body"><h4><span class="who">買い出し班</span>コストコ班・道の駅班に分かれて買い出し</h4>
+            <p class="muted">メンバーは <a href="#shopping">買い出し班</a> を参照</p></div>
+        </li>
+        <li class="key" data-start="2026-12-05T13:00" data-end="2026-12-05T13:30">
+          <div class="t">13:00</div>
+          <div class="body"><h4><span class="who direct">現地直行</span>さる小に集合・チェックイン</h4></div>
+        </li>
+        <li class="key" data-start="2026-12-05T13:30" data-end="2026-12-05T14:30">
+          <div class="t">13:30</div>
+          <div class="body"><h4>🍱 給食</h4>
+            <div class="thumbs"><img src="img/lunch.png" alt="給食のイメージ" data-zoom loading="lazy"></div></div>
+        </li>
+        <li data-start="2026-12-05T14:30" data-end="2026-12-05T18:00">
+          <div class="t">14:30<br><span class="muted">〜17:00</span></div>
+          <div class="body"><h4>自由時間</h4><p>BBQ、卓球、ドローン撮影 など</p>
+            <div class="thumbs"><img src="img/free1.webp" alt="自由時間のイメージ" data-zoom loading="lazy"><img src="img/free2.jpeg" alt="自由時間のイメージ" data-zoom loading="lazy"></div></div>
+        </li>
+        <li data-start="2026-12-05T18:00" data-end="2026-12-05T19:00">
+          <div class="t">18:00</div>
+          <div class="body"><h4>🍛 夕食（カレー）</h4>
+            <div class="thumbs"><img src="img/dinner.png" alt="夕食のイメージ" data-zoom loading="lazy"></div></div>
+        </li>
+        <li data-start="2026-12-05T19:00" data-end="2026-12-05T20:00">
+          <div class="t">19:00</div>
+          <div class="body"><h4>♨️ 風呂（まんてん星の湯）</h4>
+            <p class="muted">専用チケットあり → 代表者（テスケン）まで。<a href="https://www.mantenboshinoyu.com/" target="_blank" rel="noopener">公式サイト</a></p></div>
+        </li>
+        <li class="key" data-start="2026-12-05T20:00" data-end="2026-12-05T21:00">
+          <div class="t">20:00</div>
+          <div class="body"><h4>🔥 キャンプファイヤー</h4>
+            <div class="thumbs"><img src="img/campfire.webp" alt="キャンプファイヤーのイメージ" data-zoom loading="lazy"></div></div>
+        </li>
+        <li data-start="2026-12-05T21:00" data-end="2026-12-06T06:00">
+          <div class="t">21:00〜</div>
+          <div class="body"><h4>自由時間</h4><p>カードゲーム、ラーメン など／🤖 AI Bootcamp</p>
+            <div class="thumbs"><img src="img/night.png" alt="夜の自由時間のイメージ" data-zoom loading="lazy"><img src="img/ai-bootcamp.png" alt="AI Bootcamp" data-zoom loading="lazy"></div></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="day" id="d2" hidden>
+      <ol class="timeline">
+        <li data-start="2026-12-06T06:00" data-end="2026-12-06T08:00">
+          <div class="t">〜7:00</div>
+          <div class="body"><h4>🍕 朝食</h4><p>ピザ、パン、スープ、昨晩の残り物 など</p></div>
+        </li>
+        <li data-start="2026-12-06T08:00" data-end="2026-12-06T10:00">
+          <div class="t">8:00<br><span class="muted">〜9:30</span></div>
+          <div class="body"><h4>自由時間・片付け</h4><p class="muted">寝具の片付けは10時までに！</p></div>
+        </li>
+        <li class="key" data-start="2026-12-06T10:00" data-end="2026-12-06T10:30">
+          <div class="t">10:00</div>
+          <div class="body"><h4>チェックアウト</h4></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 買い出し班 ================= -->
+  <section id="shopping">
+    <h2>🛒 買い出し班</h2>
+    <p class="muted">9:30 高崎SC集合 → 10:00 から各班に分かれて買い出し。各班のメインメンバーは下記です（敬称略）。その他の方もお手伝い頂けると助かります。</p>
+    <div class="grid cols-2">
+      <div class="card team"><h4>🔵 コストコ班</h4>
+        <ul class="members"><li>モンド</li><li>レン</li><li>じょーじ</li><li>松川</li><li>Ando</li></ul></div>
+      <div class="card team"><h4>🟢 道の駅班</h4>
+        <ul class="members"><li>もりひろ</li><li>TeeTee</li><li>Atsushi</li><li>Koike</li><li>sono</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= 場所 ================= -->
+  <section id="access">
+    <h2>🗺️ 場所・地図</h2>
+    <div class="grid cols-2">
+      <div class="card map">
+        <span class="pill">買い出し班 集合 9:30</span>
+        <h3 style="margin-top:8px">⚡ 高崎SC</h3>
+        <div class="muted">〒370-1133 群馬県佐波郡玉村町上新田604-1（Tesla充電スタンド）</div>
+        <a href="https://maps.app.goo.gl/WM1kAckdzR6qXFcZA" target="_blank" rel="noopener">Googleマップで開く ↗</a>
+        <iframe loading="lazy" title="高崎SCの地図" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=%E3%80%92370-1133%20%E7%BE%A4%E9%A6%AC%E7%9C%8C%E4%BD%90%E6%B3%A2%E9%83%A1%E7%8E%89%E6%9D%91%E7%94%BA%E4%B8%8A%E6%96%B0%E7%94%B0604-1%20Tesla%E5%85%85%E9%9B%BB%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%89&output=embed"></iframe>
+      </div>
+      <div class="card map">
+        <span class="pill">宿泊場所・現地直行 13:00</span>
+        <h3 style="margin-top:8px">🏫 泊まれる学校 さる小</h3>
+        <div class="muted">群馬県利根郡みなかみ町（旧 猿ヶ京小学校）</div>
+        <a href="https://maps.app.goo.gl/NuaqwBaAH8coR49U8" target="_blank" rel="noopener">Googleマップで開く ↗</a>
+        <a href="https://www.sarusho.com/" target="_blank" rel="noopener">公式サイト ↗</a>
+        <iframe loading="lazy" title="さる小の地図" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=36.7275307,138.8946252&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 献立 ================= -->
+  <section id="menu">
+    <h2>🍽️ 献立</h2>
+    <div class="grid cols-2 menu">
+      <div class="card"><h3 style="margin-top:0">12/5（土）</h3>
+        <dl><dt>昼食</dt><dd>給食</dd><dt>夕食</dt><dd>カレー</dd><dt>夜</dt><dd>ラーメン</dd><dt>その他</dt><dd>BBQ、デザート など</dd></dl></div>
+      <div class="card"><h3 style="margin-top:0">12/6（日）</h3>
+        <dl><dt>朝食</dt><dd>ピザ、スープ など</dd><dt>その他</dt><dd>残っている食材</dd></dl></div>
+    </div>
+  </section>
+
+  <!-- ================= ルール ================= -->
+  <section id="rules">
+    <h2>⚠️ さる小 ルール</h2>
+    <p class="muted">当館は廃校となった猿ヶ京小学校を再生させた宿泊施設です。気持ちよく過ごすためのルールなので、ご協力をお願いします。</p>
+
+    <div class="card must">
+      <h3 style="margin-top:0">🚨 特に注意（必読）</h3>
+      <ul>
+        <li><b>基本セルフサービス。</b>使用した部屋・道具は必ず掃除・後片付け。<b>最終日10時までに寝具の片付け</b>を。</li>
+        <li><b>館内履きのまま屋外へ出るのは禁止。</b>（屋外で使った場合は全ての館内履きを洗うことに）</li>
+        <li><b>館内禁煙。</b>喫煙所または屋外で各自の灰皿を。館内喫煙は <span class="fee">1本につき清掃料 ¥5,000</span></li>
+        <li><b>屋外で音を出す行為・花火・キャンプファイヤー等は21時以降禁止。</b></li>
+        <li>多目的ホールで使えるのは <b>卓球・キャンディーボール・カラーボールのみ</b>。</li>
+        <li>展示中の絵画（東京藝大卒業生・修了生の作品）には<b>手を触れない</b>。</li>
+        <li>嘔吐などは必ず掃除を。できない場合 <span class="fee">1箇所 ¥3,000</span>／寝具の汚損は <span class="fee">1枚 ¥5,000</span></li>
+      </ul>
+    </div>
+
+    <details>
+      <summary>🗑️ ゴミの分別</summary>
+      <div class="inner">
+        <p class="muted" style="margin-top:0">燃えるごみ・ビン・缶・ペットボトルで分別し、まとまったらコンテナ室へ。</p>
+        <div class="garbage">
+          <div class="bag-y"><b>燃えるゴミ／残飯・生ごみ</b><br>みなかみ町指定・可燃ゴミ用【黄色】</div>
+          <div class="bag-g"><b>ペットボトル／ビン／缶</b><br>みなかみ町指定・資源ゴミ用【緑色】または不燃ゴミ用【透明】</div>
+        </div>
+      </div>
+    </details>
+
+    <details>
+      <summary>📋 その他のルール（全文）</summary>
+      <div class="inner"><ul>
+        <li>新型コロナウイルス対策のため、入館の際に手指の消毒をお願いします。</li>
+        <li>定期的な換気にご協力をお願いします。</li>
+        <li>風邪のような症状、息苦しさ、強い怠さ、高熱などのある方は至急代表者（テスケン）までご連絡ください。（症状により宿泊をお断りする場合があります）</li>
+        <li>ペットは館内に連れて入らないでください。</li>
+        <li>緊急時に備えて、事前に避難経路や消防設備の位置を確認してください。</li>
+        <li>施設内における事件事故に関しては、当館では一切の責任を負いかねます。</li>
+        <li>盗難に関しては一切責任を負いかねます。貴重品や荷物は各自の責任で保管してください。</li>
+        <li>施設や備品を破損・紛失した場合は弁償となります。使用する方は責任をもって管理してください。</li>
+        <li>節水・節電にご協力ください。使用していない部屋の電気、冷房・暖房は必ず切ってください。</li>
+        <li>プールの利用は必ず保護者同伴で（子どもだけでの利用は不可）。</li>
+        <li>「まんてん星の湯」の利用時は専用チケットがあるので代表者まで。</li>
+        <li>商用利用以外での敷地内での物販・有料サービス等は禁止です。</li>
+        <li>敷地内での賭博行為、禁止薬物の所持・使用、著しく迷惑を及ぼす行為、その他法令・公序良俗に反する行為は禁止です。</li>
+      </ul></div>
+    </details>
+  </section>
+
+  <!-- ================= 名簿 ================= -->
+  <section id="roster">
+    <h2>📜 クラス名簿</h2>
+    <div class="stats">
+      <div class="stat">参加 <b>23</b> 名</div>
+      <div class="stat">車 <b>21</b> 台</div>
+      <div class="stat muted">S 2・X 2・3 9・Y 4・YL</div>
+    </div>
+    <input class="search" type="search" id="rosterSearch" placeholder="名前・車種で絞り込み" aria-label="名簿を絞り込み">
+    <div class="table-wrap card" style="padding:0">
+      <table id="rosterTable">
+        <thead><tr><th>名前</th><th>車種</th><th>人数</th><th>備考</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted">※敬称略、順不同</p>
+  </section>
+
+  <!-- ================= 費用 ================= -->
+  <section id="cost">
+    <h2>💰 費用</h2>
+    <div class="grid cols-3">
+      <div class="card"><div class="muted">💴 総額</div><b>— 円（税込）</b></div>
+      <div class="card"><div class="muted">⛺ 宿泊代合計</div><b>— 円（税込）</b></div>
+      <div class="card"><div class="muted">🛒 買い出し代合計</div><b>— 円（税込）</b></div>
+    </div>
+    <p class="muted">料金の目安は <b>10,000円前後</b>（食料などの買い出し分は割り勘で別途精算）。確定額・精算表は旅行後に更新予定です。</p>
+    <h3>立替済みの項目</h3>
+    <div class="table-wrap card" style="padding:0">
+      <table>
+        <thead><tr><th>項目</th><th>担当</th><th style="text-align:right">金額（円）</th></tr></thead>
+        <tbody>
+          <tr><td>さる小 予約金</td><td>テスケン</td><td class="num">10,000</td></tr>
+          <tr><td>薪</td><td>テスケン</td><td class="num">4,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= リンク ================= -->
+  <section id="links">
+    <h2>🔗 リンク</h2>
+    <div class="grid cols-2 links">
+      <a class="card" href="https://docs.google.com/spreadsheets/d/11TAyZwX1Q-J5Fw9EoZZT_sIrqeACJ50o/edit?usp=sharing" target="_blank" rel="noopener"><span class="ico">📊</span><div><div class="ttl">スプレッドシート</div><div class="muted">名簿・費用などの管理表</div></div></a>
+      <a class="card" href="https://heavy-haumea-b15.notion.site/26-429fd695ed6f80c88efee1201d4196a3" target="_blank" rel="noopener"><span class="ico">📝</span><div><div class="ttl">Notion 元ページ</div><div class="muted">最新情報はこちらも確認</div></div></a>
+      <a class="card" href="https://www.sarusho.com/" target="_blank" rel="noopener"><span class="ico">🏫</span><div><div class="ttl">泊まれる学校 さる小</div><div class="muted">公式サイト</div></div></a>
+      <a class="card" href="https://www.mantenboshinoyu.com/" target="_blank" rel="noopener"><span class="ico">♨️</span><div><div class="ttl">まんてん星の湯</div><div class="muted">日帰り温泉 公式サイト</div></div></a>
+    </div>
+  </section>
+</main>
+
+<footer>🏫 さるキャン 修学旅行 ‘26 Autumn ⚡<br>困ったときは代表者（テスケン）まで</footer>
+<a class="totop" href="#top" aria-label="ページの先頭へ">↑</a>
+<div class="lb" id="lb" role="dialog" aria-label="画像の拡大表示"><img alt=""></div>
+
+<script>
+// ---- 名簿データ ----
+const roster = [
+  ["テスケン","Model S",1,""],["テスカス","Model 3",1,""],["HIDE","Model Y",1,""],["イカラシ","Model 3",1,""],
+  ["sono","Model 3",1,""],["TeeTee","—",1,""],["Atsushi","Model 3",1,""],["Koike","Model X",1,""],
+  ["ささ","Model 3",1,""],["ろくりん","Model YL",1,""],["ぽっぽ","Model Y",1,""],["レン","Model Y",1,""],
+  ["モンド","Model 3",1,""],["プルテウス","Model S",1,"午後入り"],["松川","Model 3",1,""],["あっきー","Model 3",1,""],
+  ["春雨","Model S","2","＋タカシ"],["Ando","Model X",1,""],["よしくん","Model 3",2,""],["りりす","Model X",1,""],
+  ["じょーじ","Model Y",1,""]
+];
+const tbody = document.querySelector("#rosterTable tbody");
+roster.forEach(([n,c,p,note])=>{
+  const tr=document.createElement("tr");
+  [n,c,p,note].forEach((v,i)=>{const td=document.createElement("td"); td.textContent=v; if(i===2) td.className="num"; if(i===3&&v) td.innerHTML='<span class="pill">'+v+'</span>'; tr.appendChild(td);});
+  tbody.appendChild(tr);
+});
+document.getElementById("rosterSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  tbody.querySelectorAll("tr").forEach(tr=>tr.hidden=q&&!tr.textContent.toLowerCase().includes(q));
+});
+
+// ---- 日程タブ ----
+const tabs=document.querySelectorAll(".tabs button");
+function showDay(id){
+  tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.day===id));
+  document.querySelectorAll(".day").forEach(d=>d.hidden=d.id!==id);
+}
+tabs.forEach(b=>b.addEventListener("click",()=>showDay(b.dataset.day)));
+
+// ---- 日本時間の現在時刻 ----
+function nowJST(){ const d=new Date(); return new Date(d.getTime()+(d.getTimezoneOffset()+540)*60000); }
+function parse(s){ const [d,t]=s.split("T"); const [y,m,dd]=d.split("-"); const [h,mi]=t.split(":"); return new Date(y,m-1,dd,h,mi); }
+
+// ---- カウントダウン & 進行中ハイライト ----
+const start=parse("2026-12-05T09:30"), end=parse("2026-12-06T10:00");
+function tick(){
+  const now=nowJST(), cd=document.getElementById("countdown");
+  if(now<start){
+    const ms=start-now, d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
+    cd.innerHTML=`集合まで あと <b>${d}</b>日 <b>${h}</b>時間 <b>${m}</b>分`;
+  }else if(now<end){ cd.innerHTML="<b>🎉 開催中！</b>"; }
+  else{ cd.innerHTML="ご参加ありがとうございました！"; }
+  let current=null;
+  document.querySelectorAll(".timeline li").forEach(li=>{
+    const on=now>=parse(li.dataset.start)&&now<parse(li.dataset.end);
+    li.classList.toggle("now",on); if(on) current=li;
+  });
+  return current;
+}
+const cur=tick(); setInterval(tick,30000);
+if(cur) showDay(cur.closest(".day").id);
+else if(nowJST()>=parse("2026-12-06T00:00")) showDay("d2");
+
+// ---- ナビのアクティブ表示 ----
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));
+  const a=links.find(a=>a.classList.contains("active")); if(a) a.scrollIntoView({block:"nearest",inline:"center"});
+}}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section").forEach(s=>io.observe(s));
+
+// ---- 画像拡大 ----
+const lb=document.getElementById("lb");
+document.querySelectorAll("img[data-zoom]").forEach(img=>img.addEventListener("click",()=>{lb.querySelector("img").src=img.src; lb.querySelector("img").alt=img.alt; lb.classList.add("open");}));
+lb.addEventListener("click",()=>lb.classList.remove("open"));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") lb.classList.remove("open"); });
+</script>
+</body>
+</html>
